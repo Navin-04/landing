@@ -69,7 +69,6 @@ const PillNav: React.FC<PillNavProps> = ({
         gsap.set(circle, {
           xPercent: -50,
           scale: 0,
-          opacity: 0,
           transformOrigin: `50% ${originY}px`
         });
 
@@ -82,7 +81,7 @@ const PillNav: React.FC<PillNavProps> = ({
         tlRefs.current[index]?.kill();
         const tl = gsap.timeline({ paused: true });
 
-        tl.to(circle, { scale: 1.2, xPercent: -50, opacity: 1, duration: 2, ease, overwrite: 'auto' }, 0);
+        tl.to(circle, { scale: 1.2, xPercent: -50, duration: 2, ease, overwrite: 'auto' }, 0);
 
         if (label) {
           tl.to(label, { y: -(h + 8), duration: 2, ease, overwrite: 'auto' }, 0);
@@ -286,9 +285,8 @@ const PillNav: React.FC<PillNavProps> = ({
                   <span
                     className="hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none"
                     style={{
-                      background: 'var(--base, #fff)',
-                      willChange: 'transform',
-                      opacity: 0
+                      background: 'var(--base, #000)',
+                      willChange: 'transform'
                     }}
                     aria-hidden="true"
                     ref={el => {
