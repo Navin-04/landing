@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/* ===== DESIGN TOKENS - STREAM LIGHT THEME ===== */
+:root {
+  /* Light Theme Base */
+  --color-light-50: #ffffff;
+  --color-light-100: #f8fafc;
+  --color-light-200: #f1f5f9;
+  --color-light-300: #e2e8f0;
+  --color-light-400: #cbd5e1;
+
+  /* Stream Accent Colors */
+  --color-stream-blue: #007BFF;
+  --color-stream-blue-light: #3D9AFF;
+  --color-stream-cyan: #00C8FF;
+  --color-stream-purple: #6B5CFF;
+  --color-stream-teal: #00E5C4;
+
+  /* Legacy support */
+  --color-blue-500: #007BFF;
+  --color-blue-400: #3D9AFF;
+  --color-blue-600: #0062CC;
+  --color-violet-500: #6B5CFF;
+  --color-violet-400: #8B7FFF;
+  --color-orange-500: #00C8FF;
+
+  /* Neutral */
+  --color-white: #ffffff;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Background & Foreground - Light Theme */
+  --background: var(--color-white);
+  --foreground: var(--color-gray-900);
+  --foreground-muted: var(--color-gray-600);
+}
+
+/* ===== TAILWIND THEME EXTENSION ===== */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+
+  --color-dark-900: var(--color-dark-900);
+  --color-dark-800: var(--color-dark-800);
+  --color-dark-700: var(--color-dark-700);
+  --color-dark-600: var(--color-dark-600);
+
+  --color-stream-blue: var(--color-stream-blue);
+  --color-stream-cyan: var(--color-stream-cyan);
+  --color-stream-purple: var(--color-stream-purple);
+  --color-stream-teal: var(--color-stream-teal);
+
+  --font-sans: var(--font-roboto), 'Roboto', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--foreground);
+  font-family: var(--font-roboto), 'Roboto', system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-gray-900);
+}
+
+/* ===== GRADIENT UTILITIES - STREAM STYLE ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-stream-blue) 0%, var(--color-stream-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+  background: var(--color-dark-800);
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--color-stream-blue) 0%, var(--color-stream-cyan) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== LIGHT GLASS EFFECTS - STREAM STYLE ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 123, 255, 0.2);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 30px rgba(0, 123, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+/* ===== GLOW EFFECTS - STREAM STYLE ===== */
+.glow-blue {
+  box-shadow: 0 0 40px rgba(0, 123, 255, 0.3);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px rgba(0, 200, 255, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px rgba(107, 92, 255, 0.3);
+}
+
+.glow-subtle {
+  box-shadow: 0 0 60px rgba(0, 123, 255, 0.15);
+}
+
+/* ===== BUTTON STYLES - STREAM STYLE ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  background: var(--color-stream-blue);
+  color: white;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--color-blue-600);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 123, 255, 0.4), 0 0 20px rgba(0, 200, 255, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  background: transparent;
+  color: var(--color-gray-700);
+  font-weight: 500;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 123, 255, 0.05);
+  border-color: var(--color-stream-blue);
+  color: var(--color-stream-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.1);
+}
+
+/* ===== ANIMATION KEYFRAMES ===== */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ===== SECTION STYLES ===== */
+.section {
+  padding: 6rem 1.5rem;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 123, 255, 0.1);
+  border: 1px solid rgba(0, 123, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-stream-blue);
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 42rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== CARD HOVER EFFECTS ===== */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.code-block pre {
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* Syntax highlighting */
+.code-keyword {
+  color: #c678dd;
+}
+
+.code-string {
+  color: #98c379;
+}
+
+.code-function {
+  color: #61afef;
+}
+
+.code-comment {
+  color: #5c6370;
+}
+
+.code-variable {
+  color: #e06c75;
+}
